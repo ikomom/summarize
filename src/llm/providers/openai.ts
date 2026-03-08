@@ -52,17 +52,7 @@ export function resolveOpenAiClientConfig({
     ? "https://openrouter.ai/api/v1"
     : (baseUrl ?? (isOpenRouter ? "https://openrouter.ai/api/v1" : undefined));
 
-  const isCustomBaseURL = (() => {
-    if (!baseURL) return false;
-    try {
-      const url = new URL(baseURL);
-      return url.host !== "api.openai.com" && url.host !== "openrouter.ai";
-    } catch {
-      return false;
-    }
-  })();
-
-  const useChatCompletions = Boolean(forceChatCompletions) || isOpenRouter || isCustomBaseURL;
+  const useChatCompletions = Boolean(forceChatCompletions) || isOpenRouter;
   return {
     apiKey,
     baseURL: baseURL ?? undefined,
